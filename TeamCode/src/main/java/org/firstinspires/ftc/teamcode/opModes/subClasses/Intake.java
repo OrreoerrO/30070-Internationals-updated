@@ -19,32 +19,10 @@ public class Intake {
     public static double red = 0.310;
     public static double green = 0.500;
 
-    /*
-     * Small confirmation delay before the LED turns green.
-     *
-     * Increase if the sensor flickers during intake.
-     * Decrease if the LED feels too slow.
-     */
     public static double ballConfirmDelaySeconds = 0.15;
 
-    /*
-     * Sensor polarity.
-     *
-     * For the goBILDA laser sensor in digital mode, this should normally be:
-     * true  = object detected
-     * false = no object detected
-     *
-     * If your wiring/config reads inverted, set this to false in Panels.
-     */
     public static boolean sensorTriggeredWhenHigh = true;
 
-    /*
-     * LED test mode:
-     *
-     * 0 = normal sensor-controlled LED
-     * 1 = force green
-     * 2 = force red
-     */
     public static int ledTestMode = 0;
 
     public static boolean rawSensorState = false;
@@ -148,6 +126,11 @@ public class Intake {
 
     public boolean isBallConfirmed() {
         return ballConfirmed;
+    }
+
+    public boolean isBallReady() {
+        update();
+        return isBallConfirmed();
     }
 
     public void resetBallConfirmation() {
